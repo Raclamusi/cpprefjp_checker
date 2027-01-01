@@ -24,6 +24,7 @@ int main() {
         "site_generator/cpprefjp/site/reference/algorithm/ranges_copy_backward.md",
         "site_generator/cpprefjp/site/reference/algorithm/ranges_move_backward.md",
         "site_generator/cpprefjp/site/reference/algorithm/copy_backward.md",
+        "site_generator/cpprefjp/site/reference/cstdio/sscanf.md",
     };
 
     int error_count = 0;

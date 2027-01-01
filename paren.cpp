@@ -27,6 +27,8 @@ int main() {
         "site_generator/cpprefjp/site/reference/execution/execution/run_loop/run.md",
         "site_generator/cpprefjp/site/reference/string/basic_string/op_plus_assign.md",
         "site_generator/cpprefjp/site/reference/string/basic_string/append.md",
+        "site_generator/cpprefjp/site/reference/algorithm/move_backward.md",
+        "site_generator/cpprefjp/site/reference/algorithm/copy_backward.md",
     };
 
     int error_count = 0;

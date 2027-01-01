@@ -97,6 +97,8 @@ ignore_list=(
     codes/reference/cmath/copysign.1.cpp11.txt
     codes/reference/string/to_string.1.cpp11.txt
     codes/reference/string/to_wstring.1.cpp11.txt
+    codes/reference/filesystem/path/generic_display_string.1.cpp26.txt
+    codes/reference/filesystem/path/generic_native_encoded_string.1.cpp26.txt
 )
 
 error_count=0

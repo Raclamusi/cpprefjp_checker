@@ -162,8 +162,11 @@ int main() {
                             print_error(pos + 1, "Space after `");
                         }
                     }
-                    pos = s.find('`', pos + 1);
-                    if (pos == std::string_view::npos) {
+                    pos = s.find_first_of("`\n", pos + 1);
+                    while (pos != std::string_view::npos && pos + 1 < s.size() && s[pos] == '\n' && s[pos + 1] != '\n') {
+                        pos = s.find_first_of("`\n", pos + 1);
+                    }
+                    if (pos == std::string_view::npos || s[pos] == '\n') {
                         print_error(pos, "Unmatched `");
                         break;
                     }
@@ -739,6 +742,33 @@ int main() {
                 if (text == "div" && href == "/reference/cinttypes/imaxdiv.md") {
                     continue;
                 }
+                if (text == "std::meta::is_consteval_only_type()" && href == "/reference/meta.md") {
+                    continue;
+                }
+                if (text == "__cpp_lib_replaceable_contract_violation_handler" && href == "/reference/contracts/cpp_lib_replaceable_contract_violation_handler.md") {
+                    continue;
+                }
+                if (text == "mask" && href == "/reference/locale/ctype_base.md") {
+                    continue;
+                }
+                if (text == "pattern" && href == "/reference/locale/money_base.md") {
+                    continue;
+                }
+                if (text == "catalog" && href == "/reference/locale/messages_base.md") {
+                    continue;
+                }
+                if (text == "dateorder" && href == "/reference/locale/time_base.md") {
+                    continue;
+                }
+                if (text == "intN_t" && href == "/reference/cstdint/int32_t.md") {
+                    continue;
+                }
+                if (text == "uintN_t" && href == "/reference/cstdint/uint32_t.md") {
+                    continue;
+                }
+                if (text == "is_unique()" && href == "/reference/mdspan/LayoutMapping.md") {
+                    continue;
+                }
                 // constexpr const char* alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_";
                 auto text_small = text;
                 std::ranges::transform(text_small, text_small.begin(), [](unsigned char c) {
@@ -820,6 +850,11 @@ int main() {
                 }
                 else if (std::ranges::contains(std::vector{ "erange", "edom", "enotdir", "etimedout" }, text2)) {
                     if (href2 == "/reference/cerrno.md") {
+                        continue;
+                    }
+                }
+                else if (std::ranges::contains(std::vector{ "not_enough_memory" }, text2)) {
+                    if (href2 == "/reference/system_error/errc.md") {
                         continue;
                     }
                 }
@@ -934,6 +969,24 @@ int main() {
                     continue;
                 }
                 else if (text2.contains("endian::") && href2 == "/reference/bit/endian.md") {
+                    continue;
+                }
+                else if (text2.contains("ctype_base::") && href2 == "/reference/locale/ctype_base.md") {
+                    continue;
+                }
+                else if (text2.contains("money_base::") && href2 == "/reference/locale/money_base.md") {
+                    continue;
+                }
+                else if (text2.contains("messages_base::") && href2 == "/reference/locale/messages_base.md") {
+                    continue;
+                }
+                else if (text2.contains("codecvt_base::") && href2 == "/reference/locale/codecvt_base.md") {
+                    continue;
+                }
+                else if (text2.contains("time_base::") && href2 == "/reference/locale/time_base.md") {
+                    continue;
+                }
+                else if (text2.contains("pointer_safety::") && href2 == "/reference/memory/pointer_safety.md") {
                     continue;
                 }
                 else if (text2.ends_with("_event") && href2 == "/reference/ios/ios_base/type-event.md") {

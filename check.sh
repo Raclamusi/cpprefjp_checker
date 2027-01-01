@@ -69,8 +69,8 @@ echo "$0: checking output..."
 
 echo "$0: running CI scripts..."
 (
+    source .venv/bin/activate
     cd site_generator/cpprefjp/site/
-    source ~/venv/bin/activate
     python3 .github/workflows/script/check.py
 )
 

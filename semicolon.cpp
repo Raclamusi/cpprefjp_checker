@@ -289,10 +289,12 @@ int main() {
                             len = 4;
                         }
                         if ((c < 0xe3 || 0xe9 < c) && codepoint != U'…' && codepoint != U'π' && s[pos - 1] != '\'' && s[pos + len] != '\'') {
-                            std::ostringstream oss;
-                            oss << "non-ascii character '" << s.substr(pos, len) << "' U+";
-                            oss << std::hex << std::uppercase << std::setfill('0') << std::setw(4) << codepoint;
-                            print_error(pos, oss.str());
+                            if (not entry.path().native().ends_with("lang/cpp29/adjust_identifier_following_new_Unicode_recommendations.md")) {
+                                std::ostringstream oss;
+                                oss << "non-ascii character '" << s.substr(pos, len) << "' U+";
+                                oss << std::hex << std::uppercase << std::setfill('0') << std::setw(4) << codepoint;
+                                print_error(pos, oss.str());
+                            }
                         }
                         pos += len - 1;
                     }
